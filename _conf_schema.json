@@ -1,0 +1,189 @@
+{
+    "basic": {
+        "description": "基础开关",
+        "type": "object",
+        "items": {
+            "enabled": {
+                "description": "启用插件",
+                "type": "bool",
+                "default": true,
+                "hint": "总开关，关闭后不再监听红包消息"
+            },
+            "only_admin": {
+                "description": "仅管理员生效",
+                "type": "bool",
+                "default": false,
+                "hint": "开启后仅 AstrBot 管理员触发抢红包逻辑"
+            },
+            "listen_group": {
+                "description": "监听群聊",
+                "type": "bool",
+                "default": true
+            },
+            "listen_private": {
+                "description": "监听私聊",
+                "type": "bool",
+                "default": false
+            }
+        }
+    },
+    "scope": {
+        "description": "作用范围",
+        "type": "object",
+        "items": {
+            "mode": {
+                "description": "范围模式",
+                "type": "string",
+                "options": [
+                    "global",
+                    "whitelist",
+                    "blacklist"
+                ],
+                "default": "global",
+                "hint": "global: 全局；whitelist: 仅名单内；blacklist: 排除名单内"
+            },
+            "group_ids": {
+                "description": "群号列表",
+                "type": "list",
+                "default": [],
+                "hint": "用于白/黑名单匹配，元素示例：123456789"
+            },
+            "user_ids": {
+                "description": "QQ 号列表",
+                "type": "list",
+                "default": [],
+                "hint": "用于白/黑名单匹配，元素示例：10001"
+            },
+            "session_ids": {
+                "description": "会话 ID 列表",
+                "type": "list",
+                "default": [],
+                "hint": "用于白/黑名单匹配，匹配 event.message_obj.session_id"
+            }
+        }
+    },
+    "filter": {
+        "description": "关键词过滤",
+        "type": "object",
+        "items": {
+            "include_keywords": {
+                "description": "包含关键词（白名单）",
+                "type": "list",
+                "default": [],
+                "hint": "不为空时，红包标题必须至少命中一个"
+            },
+            "exclude_keywords": {
+                "description": "排除关键词（黑名单）",
+                "type": "list",
+                "default": [],
+                "hint": "命中任一关键词则跳过抢红包"
+            }
+        }
+    },
+    "delay": {
+        "description": "随机延迟",
+        "type": "object",
+        "items": {
+            "enabled": {
+                "description": "启用随机延迟",
+                "type": "bool",
+                "default": false
+            },
+            "min_ms": {
+                "description": "最小延迟(ms)",
+                "type": "int",
+                "default": 100
+            },
+            "max_ms": {
+                "description": "最大延迟(ms)",
+                "type": "int",
+                "default": 400
+            }
+        }
+    },
+    "grab": {
+        "description": "抢红包 Action 配置",
+        "type": "object",
+        "items": {
+            "action_names": {
+                "description": "Action 名称候选（按顺序尝试）",
+                "type": "list",
+                "default": [
+                    "grab_red_bag",
+                    "grab_redbag",
+                    "grabRedBag",
+                    "nodeIKernelMsgService/grabRedBag"
+                ],
+                "hint": "请按你当前 NapCat 版本支持的 Action 调整。插件会自动按顺序尝试。"
+            },
+            "timeout_seconds": {
+                "description": "单次调用超时(秒)",
+                "type": "float",
+                "default": 6.0
+            },
+            "max_retry": {
+                "description": "整体重试次数",
+                "type": "int",
+                "default": 1,
+                "hint": "每次重试会重新遍历 action_names 与 payload 组合"
+            }
+        }
+    },
+    "notice": {
+        "description": "通知策略",
+        "type": "object",
+        "items": {
+            "mode": {
+                "description": "通知模式",
+                "type": "string",
+                "options": [
+                    "log_only",
+                    "group",
+                    "private_admin"
+                ],
+                "default": "log_only",
+                "hint": "log_only: 仅日志；group: 在当前群提示；private_admin: 私聊管理员"
+            },
+            "notify_on_success": {
+                "description": "成功时通知",
+                "type": "bool",
+                "default": false
+            },
+            "notify_on_fail": {
+                "description": "失败时通知",
+                "type": "bool",
+                "default": false
+            }
+        }
+    },
+    "debug": {
+        "description": "调试日志",
+        "type": "object",
+        "items": {
+            "enable_debug_log": {
+                "description": "输出抢红包调试日志",
+                "type": "bool",
+                "default": false,
+                "hint": "开启后，会将抢红包相关的事件识别、过滤结果、Action 尝试与返回等信息以 INFO 级别输出到日志"
+            },
+            "log_raw_event": {
+                "description": "记录红包事件原始载荷",
+                "type": "bool",
+                "default": true,
+                "hint": "仅在识别到红包时输出原始事件载荷（INFO），用于定位 NapCat 字段差异"
+            },
+            "log_unmatched_message": {
+                "description": "记录未识别消息",
+                "type": "bool",
+                "default": false,
+                "hint": "默认关闭，避免每条普通消息都输出“未识别为红包消息”造成刷屏"
+            },
+            "raw_log_max_chars": {
+                "description": "原始载荷日志最大长度",
+                "type": "int",
+                "default": 4000,
+                "hint": "超过长度会截断，避免日志过大"
+            }
+        }
+    }
+}
